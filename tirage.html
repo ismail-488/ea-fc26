@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Team Draw — EA FC 26</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="app">
+  <header class="header">
+    <div class="controller" aria-hidden="true">
+      <svg viewBox="0 0 64 64" role="img" aria-label="Game controller">
+        <path d="M18 26h28c6 0 10 4 10 10v6c0 6-4 10-10 10h-1.5c-1.9 0-3.6-.9-4.7-2.4l-2.9-3.9a4 4 0 0 0-3.2-1.6h-3.2a4 4 0 0 0-3.2 1.6l-2.9 3.9A6 6 0 0 1 19.5 52H18C12 52 8 48 8 42v-6c0-6 4-10 10-10Zm2 4a2 2 0 0 0-2 2v2h-2a2 2 0 1 0 0 4h2v2a2 2 0 1 0 4 0v-2h2a2 2 0 1 0 0-4h-2v-2a2 2 0 0 0-2-2Zm30 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-8 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>
+      </svg>
+    </div>
+    <h1>🎲 Team Draw (Clubs only)</h1>
+    <p class="subtitle">Paste player names, run the draw, and get clean cards with club badges.</p>
+    <nav class="nav single">
+      <a href="index.html" class="btn">Back to Hub</a>
+    </nav>
+  </header>
+
+  <!-- Decorative banner -->
+  <div class="ribbon" aria-hidden="true"></div>
+
+  <main class="container">
+    <section class="panel">
+      <h2 class="panel-title">Participants (one name per line)</h2>
+      <textarea id="players-input" class="input textarea" rows="10" placeholder="e.g.:
+Yassin
+Mohamed
+Amine
+Khalid"></textarea>
+
+      <div class="actions">
+        <button id="draw-btn" class="btn" type="button">Run Draw</button>
+        <button id="clear-assignments" class="btn" type="button">Clear saved draws</button>
+      </div>
+
+      <p class="note panel-subtle">🔒 Latest draw saved under <code>ea_draws</code>.</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">Draw Result</h2>
+      <!-- pro list with avatars -->
+      <ul id="draw-output" class="result-list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>If participants exceed available clubs, an alert will appear.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

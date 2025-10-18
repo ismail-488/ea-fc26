@@ -1,0 +1,104 @@
+:root{
+  --bg:#0b0f14;
+  --panel:#0f1621;
+  --panel-2:#0c131d;
+  --text:#9af7ff;        /* texte principal */
+  --muted:#7dd3fc;       /* sous-texte */
+  --accent:#00e5ff;      /* bordure/bouton */
+  --accent2:#a78bfa;     /* légère lueur */
+  --danger:#ff6262;
+  --line: color-mix(in oklab, var(--accent) 40%, transparent);
+  --ring: 0 0 0 2px color-mix(in oklab, var(--accent) 70%, transparent);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body.app{
+  margin:0; color:var(--text);
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(0,229,255,.08) 0%, transparent 60%),
+    radial-gradient(1000px 600px at -10% 110%, rgba(167,139,250,.07) 0%, transparent 60%),
+    var(--bg);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, "Noto Sans", Tahoma, Arial, sans-serif;
+}
+
+/* Header */
+.header{
+  padding:28px 20px; text-align:center; position:relative;
+  border-bottom:1px solid var(--line);
+  background: linear-gradient(180deg, rgba(0,229,255,.06), rgba(167,139,250,.04));
+}
+.header h1{margin:8px 0 6px; font-weight:800; letter-spacing:.2px}
+.subtitle{margin:0; color:var(--muted); font-size:.95rem}
+.controller{display:flex; justify-content:center; align-items:center; margin-bottom:8px}
+.controller svg{width:64px; height:64px; fill:var(--text); filter: drop-shadow(0 10px 30px rgba(0,229,255,.18))}
+
+/* Decorative ribbon */
+.ribbon{
+  height:10px;
+  background: linear-gradient(90deg, rgba(0,229,255,.35), rgba(167,139,250,.35));
+  filter: blur(.2px);
+}
+
+/* Layout */
+.container{max-width:1000px; margin:26px auto; padding:0 16px}
+.center-screen{min-height: calc(100vh - 220px); display:flex; align-items:center; justify-content:center}
+
+/* Home pills (unchanged) */
+.cta-grid{width:100%; display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px}
+.cta{display:flex; align-items:center; gap:14px; text-decoration:none; color:var(--text); padding:16px 18px; border-radius:9999px; border:1px solid var(--line);
+  background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)), linear-gradient(90deg, rgba(0,229,255,.10), rgba(167,139,250,.10));
+  box-shadow:0 8px 28px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.02); transition: transform .18s, box-shadow .18s, border-color .18s;
+}
+.cta:hover{ transform: translateY(-2px); border-color: color-mix(in oklab, var(--accent) 85%, transparent); box-shadow:0 14px 40px rgba(0,0,0,.55), 0 0 0 4px rgba(0,229,255,.08) }
+.cta-icon{flex:0 0 auto; width:42px; height:42px; display:grid; place-items:center; border-radius:50%;
+  background: radial-gradient(120% 120% at 30% 20%, rgba(0,229,255,.35), rgba(167,139,250,.25));
+  border:1px solid color-mix(in oklab, var(--accent) 55%, transparent); box-shadow: inset 0 0 12px rgba(0,229,255,.25); font-size:22px;
+}
+.cta-text{display:flex; flex-direction:column; line-height:1.2}
+.cta-text small{color:var(--muted); opacity:.95}
+.cta-arrow{margin-left:auto; font-weight:800; filter: drop-shadow(0 2px 10px rgba(0,229,255,.35))}
+
+/* Panels / forms */
+.panel{ background: linear-gradient(180deg, var(--panel), var(--panel-2)); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:16px; box-shadow:0 10px 30px rgba(0,0,0,.5) }
+.panel-title{margin:0 0 12px}
+.panel-subtle{margin-top:8px; color:var(--muted); font-size:.95rem}
+.nav.single{margin-top:12px; display:flex; justify-content:center}
+.nav.single .btn{min-width:160px}
+.form-grid{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.form-col{display:flex; flex-direction:column; gap:8px}
+.label{color:var(--muted); font-size:.95rem}
+.input{ background:#0a121c; border:1px solid var(--line); border-radius:12px; padding:12px 14px; color:var(--text); outline:none }
+.input:focus{ box-shadow: var(--ring) }
+.textarea{min-height:180px; resize:vertical}
+.actions, .form-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:12px; justify-content:center}
+.btn{ background: transparent; color: var(--text); border:1px solid var(--accent); border-radius:14px; padding:12px 20px; font-weight:800; letter-spacing:.2px; cursor:pointer;
+  transition:.2s transform, .2s background, .2s border-color, .2s box-shadow }
+.btn:hover{ transform: translateY(-1px); background: rgba(0,229,255,.08); border-color: color-mix(in oklab, var(--accent) 85%, transparent); box-shadow:0 0 0 2px rgba(0,229,255,.15) inset }
+
+/* Result list (new pro cards) */
+.result-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px }
+.result-item{
+  display:flex; align-items:center; gap:12px; padding:10px 12px;
+  border:1px solid var(--line); border-radius:14px;
+  background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+}
+.logo{
+  width:42px; height:42px; border-radius:50%;
+  display:grid; place-items:center; font-weight:900;
+  color:#031219; /* readable on most bright gradients */
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow: inset 0 0 18px rgba(255,255,255,.15), 0 4px 14px rgba(0,0,0,.35);
+}
+.item-main{ display:flex; align-items:center; gap:10px; flex:1 }
+.item-name{ font-weight:700 }
+.item-team{ color:var(--muted) }
+.badge{ display:inline-block; padding:2px 10px; border-radius:999px; font-size:.85rem; color:#081018; background: var(--text); font-weight:800 }
+
+/* Output (legacy blocks still used elsewhere) */
+.output{ background:#0a121c; border:1px dashed var(--line); border-radius:12px; padding:14px; min-height:64px; line-height:1.7; word-break: break-word }
+.output .row{ display:flex; justify-content:space-between; gap:10px; padding:8px 10px; border-bottom:1px dashed color-mix(in oklab, var(--accent) 30%, transparent) }
+.output .row:last-child{border-bottom:none}
+
+/* Footer */
+.footer{padding:18px 14px; text-align:center; color:var(--muted); border-top:1px solid var(--line)}
